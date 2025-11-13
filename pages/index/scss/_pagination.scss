@@ -1,0 +1,8 @@
+.pagination {
+  &__list {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    column-gap: 15px;
+  }
+}

@@ -1,0 +1,146 @@
+.assortment-lunch {
+  @include container-center;
+  padding-top: 50px;
+  padding-bottom: 136px;
+
+  @include desktop {
+    padding-top: 30px;
+    padding-bottom: 50px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    max-width: 1180px;
+    row-gap: 40px;
+
+    @include desktop {
+      max-width: 570px;
+    }
+
+    @include mobile {
+      max-width: 280px;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    justify-content: end;
+  }
+
+  &__lunches {
+    &-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 30px;
+      row-gap: 80px;
+
+      @include desktop {
+        row-gap: 43px;
+      }
+
+      @include mobile {
+        @include container-center;
+        flex-direction: column;
+        row-gap: 34px;
+      }
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &-img {
+      width: 580px;
+      height: 288px;
+      border-radius: 30px;
+      box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+      pointer-events: none;
+      margin-bottom: 30px;
+
+      @include desktop {
+        width: 270px;
+        height: 134px;
+        margin-bottom: 15px;
+      }
+    }
+
+    &-title {
+      display: flex;
+      column-gap: 56px;
+      font-family: var(--font-family-alt);
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 9px;
+
+      @include desktop {
+        font-size: 10px;
+        margin-bottom: 15px;
+        column-gap: 20px;
+      }
+
+      & span {
+        color: var(--color-accent);
+      }
+    }
+
+    &-subtitle {
+      color: var(--color-dark-alt);
+      padding-right: 69px;
+
+      @include desktop{
+        padding-right: 15px;
+      }
+    }
+
+    &-description {
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--color-dark-alt);
+      margin-bottom: 19px;
+
+      @include desktop{
+        font-size: 8px;
+        margin-bottom: 16px;
+      }
+    }
+
+    &-quantity {
+      display: flex;
+      align-items: center;
+      column-gap: 15px;
+
+      @include desktop {
+        column-gap: 11px;
+      }
+
+      & span {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--color-accent);
+
+        @include desktop {
+          font-size: 12px;
+        }
+      }
+
+      &-minmax {
+        @include container-center;
+        @include square(30px);
+        border-radius: 50%;
+        background-color: var(--color-grey);
+
+        @include desktop {
+          width: 15px;
+          height: 15px;
+        }
+
+        &:hover {
+          background-color: var(--color-accent);
+          color: var(--color-light);
+        }
+      }
+    }
+  }
+}

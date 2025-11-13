@@ -1,0 +1,143 @@
+.button-home {
+  @include container-center;
+
+  font-family: var(--font-family-alt);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-light);
+  width: 280px;
+  height: 60px;
+  border: 3px solid var(--color-accent);
+  border-radius: var(--border-radius);
+  background-color: var(--color-accent);
+  box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+
+  @include desktop {
+    font-size: 16px;
+    width: 150px;
+    height: 35px;
+  }
+
+  @include mobile {
+    font-size: 14px;
+    width: 136px;
+  }
+
+  &:hover {
+    color: var(--color-accent);
+    background-color: var(--color-light);
+  }
+}
+
+.mealplan__button {
+  @include container-center;
+
+  font-family: var(--font-family-alt);
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--color-dark);
+  width: 580px;
+  height: 62px;
+  border-radius: var(--border-radius);
+  background-color: var(--color-grey);
+  box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+
+  @include desktop {
+    font-size: 14px;
+    width: 339px;
+    height: 36px;
+  }
+
+  @include mobile{
+    width: 280px;
+  }
+
+  &:hover {
+    color: var(--color-light);
+    background-color: var(--color-accent);
+  }
+
+  &.is-current {
+    color: var(--color-light);
+    background-color: var(--color-accent);
+  }
+}
+
+.pricing__button {
+  @include container-center;
+
+  font-family: var(--font-family-alt);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-light);
+  width: 280px;
+  height: 60px;
+  border: 3px solid var(--color-accent);
+  border-radius: var(--border-radius);
+  background-color: var(--color-accent);
+  box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+
+  @include desktop {
+    font-size: 14px;
+    width: 163px;
+    height: 35px;
+  }
+
+  &:hover {
+    color: var(--color-accent);
+    background-color: var(--color-light);
+  }
+}
+
+.button-tel{
+  @include container-center;
+
+  font-family: var(--font-family-alt);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-accent);
+  width: 298px;
+  height: 60px;
+  border: 3px solid var(--color-accent);
+  border-radius: var(--border-radius);
+  background-color: var(--color-light);
+  box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+
+  &:hover {
+    color: var(--color-light);
+    background-color: var(--color-accent);
+  }
+
+  @include mobile{
+    width: 280px;
+  }
+}
+
+.order-button{
+  @include container-center;
+
+  font-family: var(--font-family-alt);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-light);
+  width: 324px;
+  height: 60px;
+  border: 3px solid var(--color-accent);
+  border-radius: var(--border-radius);
+  background-color: var(--color-accent);
+  box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+
+  &:hover {
+    color: var(--color-accent);
+    background-color: var(--color-light);
+  }
+
+  @include mobile{
+    width: 280px;
+  }
+}

@@ -1,0 +1,96 @@
+.scroll {
+  @include container-center;
+
+  flex-direction: column;
+  row-gap: 60px;
+
+  @include desktop {
+    row-gap: 30px;
+  }
+
+  &__title {
+    position: relative;
+    @include fluid-text(30, 18);
+
+    font-family: var(--font-family-alt);
+    font-weight: 700;
+    color: var(--color-dark-alt);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: -370%;
+      z-index: -1;
+      transform: translate(-50%);
+
+      @include square(300px);
+
+      background-image: url(../../../images/index/ellipse-opacity.png);
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center center;
+
+      @include desktop {
+        display: none;
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 530px;
+      left: -175%;
+      z-index: -1;
+      transform: translate(-50%);
+
+      @include square(185px);
+
+      background-image: url(../../../images/index/ellipse-opacity.png);
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center center;
+    }
+  }
+
+  &__body {
+    display: flex;
+    justify-content: center;
+    max-width: 1920px;
+    column-gap: 20px;
+    scroll-snap-type: x mandatory;
+    overflow-x: scroll;
+
+    @include desktop {
+      max-width: 1280px;
+    }
+
+    @include tablet {
+      max-width: 1023px;
+    }
+    @include mobile {
+      max-width: 767px;
+    }
+
+    @include mobile-s {
+      max-width: 480px;
+    }
+  }
+
+  & img {
+    max-width: 380px;
+    max-height: auto;
+    border-radius: 30px;
+    box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    scroll-snap-align: start;
+
+    @include desktop {
+      max-width: 269px;
+    }
+
+    @include mobile {
+      max-width: 240px;
+    }
+  }
+}

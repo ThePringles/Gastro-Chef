@@ -1,0 +1,81 @@
+.offer {
+  @include container-center;
+  
+  padding: 138px 318px 100px 316px;
+
+  @include tablet {
+    padding: 57px 39px;
+  }
+
+  @include mobile {
+    padding-inline: 15px;
+  }
+
+  &__row {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    max-width: 1287px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: -25%;
+      z-index: -1;
+      transform: translate(-50%);
+
+      @include square(545px);
+
+      background-image: url(../../../images/index/ellipse-mini.png);
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center center;
+
+      @include tablet {
+        display: none;
+      }
+    }
+  }
+
+  &__list {
+    display: flex;
+    column-gap: 28px;
+    border-radius: 30px;
+    background-color: var(--color-light);
+    padding: 39px 59px 43px 60px;
+    opacity: 0.8;
+    white-space: nowrap;
+
+    @include tablet {
+      column-gap: 15px;
+      padding: 20px 32px;
+    }
+
+    @include mobile {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    @include mobile-s {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    row-gap: 20px;
+
+    &-description {
+      @include fluid-text(12, 8);
+
+      font-weight: 500;
+      line-height: 130%;
+      color: var(--color-dark-alt);
+    }
+  }
+}

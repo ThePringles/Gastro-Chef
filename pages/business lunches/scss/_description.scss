@@ -1,0 +1,159 @@
+.header {
+  &__inner-lunches {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -370px;
+      left: 118%;
+      z-index: -1;
+      transform: translate(-50%);
+
+      @include square(640px);
+
+      background-image: url(../../../images/ellipse.png);
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center center;
+
+      @include desktop {
+        display: none;
+      }
+    }
+  }
+}
+
+.description {
+  position: relative;
+  padding-top: 30px;
+  @include container-center;
+
+  @include desktop {
+    padding-top: 19px;
+  }
+
+  @include tablet {
+    padding-top: 10px;
+  }
+
+  @include mobile {
+    padding-top: 15px;
+  }
+
+  &__bg {
+    position: relative;
+    @include container-center;
+    max-width: 1920px;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 24%;
+      left: 12%;
+      z-index: -5;
+      width: 864px;
+      height: 460px;
+      background-image: url(../../../images/gastro-chop/assortement/candies.png);
+      background-repeat: no-repeat;
+      background-size: 100%;
+      background-position: center center;
+
+      @include desktop {
+        top: 18%;
+        left: -10%;
+        width: 649px;
+        height: 320px;
+      }
+
+      @include tablet {
+        top: 5%;
+        left: -20%;
+      }
+
+      @include mobile {
+        left: 0;
+        width: 320px;
+        height: 360px;
+      }
+
+      @include mobile-s {
+        left: -30%;
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: -1%;
+      left: 75%;
+      z-index: -5;
+      width: 486px;
+      height: 460px;
+      background-image: url(../../../images/gastro-chop/assortement/candies.png);
+      background-repeat: no-repeat;
+      background-size: 100%;
+      background-position: center center;
+
+      @include desktop {
+        display: none;
+      }
+    }
+  }
+
+  &__text {
+    position: relative;
+    @include container-center;
+    flex-direction: column;
+    row-gap: 30px;
+    background-color: rgba(2, 2, 2, 0.55);
+    padding: 50px 470px 83px;
+    z-index: -2;
+
+    @include desktop {
+      row-gap: 20px;
+      padding-block: 30px 51px;
+    }
+
+    @include mobile {
+      row-gap: 10px;
+      padding-block: 30px;
+    }
+  }
+
+  &__title {
+    @include container-center;
+    @include fluid-text(25, 18);
+    font-weight: 700;
+    color: var(--color-light);
+  }
+
+  &__content {
+    @include container-center;
+
+    flex-direction: column;
+    width: 980px;
+    row-gap: 30px;
+    text-align: center;
+
+    @include fluid-text(18, 10);
+
+    font-family: var(--font-family-alt);
+    color: var(--color-light);
+
+    @include desktop {
+      row-gap: 20px;
+      width: 570px;
+    }
+
+    @include mobile {
+      row-gap: 10px;
+      width: 279px;
+    }
+  }
+}

@@ -1,0 +1,336 @@
+.info {
+  @include container-center;
+  padding-block: 150px;
+
+  @include mobile {
+    padding-block: 100px;
+  }
+
+  &__body {
+    position: relative;
+    display: flex;
+    align-items: start;
+    column-gap: 82px;
+
+    @include desktop {
+      flex-direction: column;
+      align-items: center;
+      row-gap: 100px;
+    }
+
+    @include mobile {
+      row-gap: 60px;
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      top: 170px;
+      left: -40%;
+      z-index: -1;
+      transform: translate(-50%);
+
+      @include square(530px);
+
+      background-image: url(../../../images/index/ellipse-opacity.png);
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center center;
+
+      @include mobile {
+        display: none;
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: -320px;
+      left: 115%;
+      z-index: -1;
+      transform: translate(-50%);
+
+      @include square(600px);
+
+      background-image: url(../../../images/index/ellipse-mini.png);
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center center;
+
+      @include mobile {
+        display: none;
+      }
+    }
+  }
+
+  &__order {
+    @include container-center;
+
+    flex-direction: column;
+
+    &-title {
+      font-weight: 700;
+      font-size: 30px;
+      color: var(--color-dark-alt);
+
+      @include mobile {
+        font-size: 20px;
+      }
+    }
+
+    &-description {
+      text-align: center;
+      line-height: 133%;
+      letter-spacing: 2.5%;
+      color: var(--color-dark-alt);
+      margin-bottom: 30px;
+
+      @include mobile {
+        font-size: 12px;
+      }
+    }
+
+    &-form {
+      @include container-center;
+
+      flex-direction: column;
+      row-gap: 32px;
+    }
+
+    &-contacts {
+      display: flex;
+      flex-direction: column;
+      row-gap: 30px;
+
+      &-name {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        row-gap: 5px;
+
+        &:focus-within div {
+          opacity: 1;
+        }
+
+        &:focus-within label {
+          color: var(--color-accent);
+        }
+
+        & label {
+          font-family: var(--font-family-alt);
+          font-size: 18px;
+          font-weight: 700;
+          color: var(--color-dark-alt);
+          padding-inline: 17px;
+        }
+
+        & input {
+          width: 418px;
+          height: 40px;
+          padding: 10px 20px;
+          background-color: var(--color-grey);
+          border-radius: var(--border-radius);
+          transition: 0.3s ease;
+
+          @include mobile {
+            width: 280px;
+          }
+
+          &::placeholder {
+            font-family: var(--font-family);
+            font-size: 16px;
+            font-weight: 400;
+            color: #a0abb6;
+          }
+
+          &:hover {
+            border: 1px solid var(--color-accent);
+          }
+
+          &:focus {
+            border: 1px solid var(--color-accent);
+          }
+        }
+
+        .status-icon {
+          position: absolute;
+
+          @include square(14px);
+
+          top: 38px;
+          left: 90%;
+          background-color: var(--color-accent);
+          border-radius: 50%;
+          opacity: 0;
+        }
+      }
+    }
+
+    &-checkbox {
+      display: flex;
+      align-items: start;
+      flex-direction: column;
+      font-family: var(--font-family-alt);
+      font-weight: 700;
+      color: var(--color-dark-alt);
+      row-gap: 15px;
+
+      @include mobile {
+        width: 280px;
+        font-size: 14px;
+      }
+
+      & a {
+        color: var(--color-accent);
+      }
+
+      .checkbox-label:hover .checkbox-icon > .checkbox-icon-inner {
+        background-color: var(--color-accent);
+      }
+
+      .checkbox:checked + .checkbox-icon > .checkbox-icon-inner {
+        background-color: var(--color-accent);
+        transform: scale(2);
+      }
+
+      .checkbox-label {
+        @include container-center;
+      }
+
+      .checkbox-icon {
+        @include square(26px);
+
+        background-color: var(--color-grey);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 20px;
+        cursor: pointer;
+        transition: 0.3s ease;
+
+        &-inner {
+          @include square(6px);
+
+          border-radius: 50%;
+          background-color: transparent;
+          transform: scale(1);
+        }
+      }
+    }
+
+    &-button {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      row-gap: 10px;
+
+      & span {
+        font-family: var(--font-family-alt);
+        font-size: 22px;
+        font-weight: 700;
+      }
+    }
+  }
+
+  &__questions {
+    display: flex;
+    flex-direction: column;
+    max-width: 680px;
+    row-gap: 35px;
+
+    @include mobile {
+      max-width: 280px;
+      row-gap: 30px;
+    }
+
+    &-title {
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--color-dark-alt);
+
+      @include mobile {
+        font-size: 20px;
+        text-align: center;
+      }
+    }
+
+    &-answers {
+      &-list {
+        display: flex;
+        flex-direction: column;
+        row-gap: 20px;
+
+        @include mobile {
+          row-gap: 27px;
+        }
+      }
+
+      &-item {
+        .accordion {
+          color: var(--color-dark-alt);
+          background-color: var(--color-light);
+          padding: 10px 20px;
+          border-radius: var(--border-radius);
+          box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+
+          @include mobile {
+            font-size: 10px;
+          }
+
+          &[open] {
+            color: var(--color-light);
+            background-color: var(--color-accent);
+            border-radius: 20px;
+            fill: var(--color-light);
+            & svg {
+              rotate: 90deg;
+            }
+          }
+
+          &:hover {
+            color: var(--color-light);
+            background-color: var(--color-accent);
+            fill: var(--color-light);
+          }
+
+          &-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+
+            & p {
+              width: 680px;
+
+              @include mobile {
+                width: 280px;
+              }
+            }
+          }
+
+          &-indicator {
+            display: flex;
+            flex-shrink: 0;
+            fill: currentColor;
+          }
+
+          &-body {
+            margin-top: 15px;
+            padding-bottom: 24px;
+          }
+        }
+      }
+    }
+  }
+}
+
+input:invalid + .status-icon {
+  background-color: red;
+  opacity: 1;
+}
+
+input:valid + .status-icon {
+  background-color: var(--color-accent);
+  opacity: 1;
+}

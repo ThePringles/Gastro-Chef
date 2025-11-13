@@ -1,0 +1,141 @@
+.footer {
+  @include container-center;
+  padding-bottom: 100px;
+
+  @include mobile {
+    padding-bottom: 50px;
+  }
+
+  &__content {
+    display: flex;
+    justify-content: center;
+    max-width: 2105px;
+    height: 263px;
+    box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.3);
+    padding: 23px 389px 44px;
+    border-radius: 30px;
+    column-gap: 152px;
+
+    @include desktop {
+      column-gap: 30px;
+    }
+
+    @include mobile {
+      flex-direction: column;
+      row-gap: 27px;
+    }
+  }
+
+  &__nav {
+    margin-top: 18px;
+
+    @include mobile {
+      display: none;
+    }
+    &-list {
+      display: flex;
+      flex-direction: column;
+      white-space: nowrap;
+      row-gap: 17px;
+    }
+
+    &-link {
+      font-family: var(--font-family-alt);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-dark-alt);
+      transition: 0.3s ease;
+
+      @include tablet {
+        font-size: 14px;
+      }
+
+      &:hover {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    & p {
+      @include fluid-text(20, 14);
+
+      font-family: var(--font-family-alt);
+      color: var(--color-dark-alt);
+      white-space: nowrap;
+    }
+  }
+
+  &__social {
+    display: flex;
+    align-items: end;
+    flex-direction: column;
+    white-space: nowrap;
+    margin-left: 38px;
+
+    @include tablet {
+      margin-left: 0;
+    }
+
+    @include mobile {
+      align-items: center;
+    }
+
+    &-text {
+      display: flex;
+      text-align: end;
+      flex-direction: column;
+      row-gap: 19px;
+      margin-bottom: 21px;
+
+      @include mobile {
+        display: none;
+      }
+
+      & a {
+        font-family: var(--font-family-alt);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--color-dark-alt);
+
+        @include tablet{
+          font-size: 14px;
+        }
+
+        &:hover {
+          color: var(--color-accent);
+        }
+      }
+    }
+
+    &-icon {
+      display: flex;
+      column-gap: 15px;
+      margin-bottom: 15px;
+
+      & svg circle {
+        fill: var(--color-dark-alt);
+        transition: 0.3s ease;
+
+        &:hover{
+          fill: var(--color-accent);
+        }
+      }
+    }
+
+    &-contacts{
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-accent);
+
+      @include tablet {
+        font-size: 14px;
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+@import '../scss/reset',
+        '../scss/fonts',
+        '../scss/mixins',
+        '../scss/media',
+        '../scss/variables',
+        '../scss/utils',
+        '../scss/header',
+        '../scss/footer';
+
+@import './scss/home',
+        './scss/button',
+        './scss/pagination',
+        './scss/offer',
+        './scss/mealplan',
+        './scss/scroll',
+        './scss/info';

@@ -1,0 +1,771 @@
+.mealplan {
+  padding-bottom: 880px;
+  @include container-center;
+
+  @include desktop {
+    padding-bottom: 515px;
+  }
+
+  @include mobile {
+    padding-bottom: 1167px;
+  }
+
+  &__tabs {
+    display: flex;
+    column-gap: 20px;
+
+    @include desktop {
+      column-gap: 11px;
+    }
+
+    @include mobile {
+      column-gap: 0;
+      flex-direction: column;
+    }
+
+    &-nutrition {
+      #nutrition__programs {
+        opacity: 0;
+      }
+
+      #nutrition__programs:checked ~ .nutrition-programs {
+        display: block;
+      }
+
+      #nutrition__programs:checked ~ .mealplan__tabs-nutrition-button {
+        color: var(--color-light);
+        background-color: var(--color-accent);
+      }
+
+      &-button {
+        @include container-center;
+        font-family: var(--font-family-alt);
+        font-size: 25px;
+        font-weight: 700;
+        color: var(--color-dark);
+        width: 580px;
+        height: 62px;
+        border-radius: var(--border-radius);
+        background-color: var(--color-grey);
+        box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+        transition: 0.3s ease;
+
+        @include desktop {
+          font-size: 14px;
+          width: 339px;
+          height: 36px;
+        }
+
+        @include mobile {
+          width: 280px;
+        }
+
+        &:hover {
+          color: var(--color-light);
+          background-color: var(--color-accent);
+        }
+      }
+
+      .nutrition-programs {
+        display: none;
+      }
+    }
+
+    &-special {
+      #special__programs {
+        opacity: 0;
+      }
+
+      #special__programs:checked ~ div {
+        display: block;
+      }
+
+      #special__programs:checked ~ .mealplan__tabs-special-button {
+        color: var(--color-light);
+        background-color: var(--color-accent);
+      }
+
+      &-button {
+        @include container-center;
+        font-family: var(--font-family-alt);
+        font-size: 25px;
+        font-weight: 700;
+        color: var(--color-dark);
+        width: 580px;
+        height: 62px;
+        border-radius: var(--border-radius);
+        background-color: var(--color-grey);
+        box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+        transition: 0.3s ease;
+
+        @include desktop {
+          font-size: 14px;
+          width: 339px;
+          height: 36px;
+        }
+
+        @include mobile {
+          width: 280px;
+          position: relative;
+        }
+
+        &:hover {
+          color: var(--color-light);
+          background-color: var(--color-accent);
+        }
+      }
+
+      & div {
+        display: none;
+      }
+    }
+  }
+
+  .special-programs {
+    padding-top: 70px;
+  }
+
+  .nutrition-programs {
+    position: absolute;
+    padding-top: 70px;
+
+    @include desktop {
+      padding-top: 41px;
+    }
+
+    @include mobile {
+      padding-top: 110px;
+    }
+
+    #Express-Fit {
+      display: none;
+    }
+
+    #slim {
+      display: none;
+    }
+
+    #fitness {
+      display: none;
+    }
+
+    #balance {
+      display: none;
+    }
+
+    #balance-plus {
+      display: none;
+    }
+
+    #strong {
+      display: none;
+    }
+
+    #maxi-fit {
+      display: none;
+    }
+
+    #Express-Fit:checked ~ .express-fit {
+      display: block;
+    }
+    #Express-Fit:checked ~ .nutrition-programs__link {
+      color: var(--color-accent);
+    }
+
+    #slim:checked ~ .slim {
+      display: block;
+    }
+    #slim:checked ~ .nutrition-programs__link {
+      color: var(--color-accent);
+    }
+
+    #fitness:checked ~ .fitness {
+      display: flex;
+    }
+    #fitness:checked ~ .nutrition-programs__link {
+      color: var(--color-accent);
+    }
+
+    #balance:checked ~ .balance {
+      display: block;
+    }
+    #balance:checked ~ .nutrition-programs__link {
+      color: var(--color-accent);
+    }
+
+    #balance-plus:checked ~ .balance-plus {
+      display: block;
+    }
+    #balance-plus:checked ~ .nutrition-programs__link {
+      color: var(--color-accent);
+    }
+
+    #strong:checked ~ .strong {
+      display: block;
+    }
+    #strong:checked ~ .nutrition-programs__link {
+      color: var(--color-accent);
+    }
+
+    #maxi-fit:checked ~ .maxi-fit {
+      display: block;
+    }
+    #maxi-fit:checked ~ .nutrition-programs__link {
+      color: var(--color-accent);
+    }
+
+    &__list {
+      display: flex;
+      column-gap: 90px;
+
+      @include desktop {
+        column-gap: 56px;
+      }
+
+      @include mobile {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 30px;
+        row-gap: 18px;
+      }
+    }
+
+    &__item {
+      font-family: var(--font-family-alt);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--color-dark);
+      text-align: center;
+
+      @include desktop {
+        font-size: 10px;
+      }
+
+      @include mobile {
+        font-size: 12px;
+
+        &:last-child {
+          grid-column: -1 / 1;
+        }
+      }
+    }
+
+    &__link {
+      text-transform: uppercase;
+      transition: 0.3s ease;
+      &:hover {
+        color: var(--color-accent);
+      }
+    }
+
+    &__link span {
+      font-family: var(--font-family-base);
+      font-weight: 400;
+      font-size: 14px;
+      text-transform: none;
+
+      @include desktop {
+        font-size: 8px;
+      }
+
+      @include mobile {
+        font-size: 10px;
+      }
+    }
+
+    .express-fit {
+      display: none;
+      padding-top: 50px;
+
+      @include mobile {
+        position: absolute;
+        padding-top: 131px;
+        left: 0;
+      }
+    }
+
+    .slim {
+      display: none;
+      padding-top: 50px;
+
+      @include mobile {
+        position: absolute;
+        padding-top: 131px;
+        left: 0;
+      }
+    }
+
+    .fitness {
+      display: none;
+      position: absolute;
+      column-gap: 20px;
+      padding-top: 50px;
+      left: 0;
+
+      @include desktop {
+        padding-top: 30px;
+        column-gap: 11px;
+      }
+
+      @include mobile {
+        padding-top: 131px;
+        flex-direction: column;
+        row-gap: 40px;
+      }
+
+      &__description {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        row-gap: 50px;
+
+        @include desktop {
+          row-gap: 30px;
+        }
+
+        @include mobile {
+          row-gap: 22px;
+        }
+
+        &-content {
+          width: 380px;
+          height: 250px;
+          padding: 30px 50px 39px;
+          display: flex;
+          text-align: start;
+          flex-direction: column;
+          row-gap: 19px;
+          background-color: var(--color-accent);
+          border-radius: 30px;
+          box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+
+          @include desktop {
+            width: 222px;
+            height: 145px;
+            padding: 18px 29.5px 22px;
+            row-gap: 11px;
+          }
+
+          @include mobile {
+            width: 280px;
+            height: 130px;
+            padding-bottom: 25px;
+          }
+        }
+
+        &-title {
+          font-weight: 700;
+          font-size: 25px;
+          text-transform: uppercase;
+          color: var(--color-light);
+
+          @include desktop {
+            font-size: 14px;
+          }
+
+          & span {
+            font-family: var(--font-family-base);
+            font-weight: 500;
+            font-size: 18px;
+            text-transform: none;
+
+            @include desktop {
+              font-size: 10px;
+            }
+          }
+        }
+
+        &-text {
+          font-family: var(--font-family-base);
+          font-size: 16px;
+          font-weight: 500;
+          color: var(--color-light);
+
+          @include desktop {
+            font-size: 10px;
+          }
+        }
+
+        &-price {
+          display: flex;
+          flex-direction: column;
+          row-gap: 15px;
+
+          @include desktop {
+            row-gap: 8px;
+          }
+
+          @include mobile {
+            row-gap: 10px;
+          }
+        }
+
+        &-item {
+          display: grid;
+          grid-template-columns: 125px 57px 61px;
+          column-gap: 55px;
+          font-family: var(--font-family-base);
+          font-size: 15px;
+          font-weight: 400;
+          text-align: start;
+
+          @include desktop {
+            font-size: 8px;
+            grid-template-columns: 81px 38px 42px;
+            column-gap: 40px;
+          }
+
+          @include mobile {
+            font-size: 10px;
+          }
+
+          & span:nth-child(2) {
+            text-decoration: line-through;
+          }
+        }
+
+        &-button {
+          @include container-center;
+
+          font-family: var(--font-family-alt);
+          font-size: 26px;
+          font-weight: 700;
+          color: var(--color-light);
+          width: 280px;
+          height: 60px;
+          border: 3px solid var(--color-accent);
+          border-radius: var(--border-radius);
+          background-color: var(--color-accent);
+          box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+          transition: 0.3s ease;
+
+          @include desktop {
+            font-size: 14px;
+            width: 163px;
+            height: 35px;
+          }
+
+          &:hover {
+            color: var(--color-accent);
+            background-color: var(--color-light);
+          }
+        }
+      }
+
+      &-programs {
+        #monday {
+          display: none;
+        }
+
+        #tuesday {
+          display: none;
+        }
+
+        #wednesday {
+          display: none;
+        }
+
+        #thursday {
+          display: none;
+        }
+
+        #friday {
+          display: none;
+        }
+
+        #saturday {
+          display: none;
+        }
+
+        #sunday {
+          display: none;
+        }
+
+        #monday:checked ~ .monday {
+          display: flex;
+        }
+        #monday:checked ~ .fitness-programs__link {
+          color: var(--color-accent);
+        }
+
+        #tuesday:checked ~ .tuesday {
+          display: block;
+        }
+        #tuesday:checked ~ .fitness-programs__link {
+          color: var(--color-accent);
+        }
+
+        #wednesday:checked ~ .wednesday {
+          display: block;
+        }
+
+        #wednesday:checked ~ .fitness-programs__link {
+          color: var(--color-accent);
+        }
+
+        #thursday:checked ~ .thursday {
+          display: block;
+        }
+        #thursday:checked ~ .fitness-programs__link {
+          color: var(--color-accent);
+        }
+
+        #friday:checked ~ .friday {
+          display: block;
+        }
+        #friday:checked ~ .fitness-programs__link {
+          color: var(--color-accent);
+        }
+
+        #saturday:checked ~ .saturday {
+          display: block;
+        }
+        #saturday:checked ~ .fitness-programs__link {
+          color: var(--color-accent);
+        }
+
+        #sunday:checked ~ .sunday {
+          display: block;
+        }
+        #sunday:checked ~ .fitness-programs__link {
+          color: var(--color-accent);
+        }
+
+        &__list {
+          display: flex;
+          column-gap: 69px;
+          padding-inline: 51px;
+
+          @include desktop {
+            padding-inline: 31px;
+            column-gap: 40px;
+          }
+
+          @include mobile {
+            padding-inline: 17px;
+            column-gap: 15px;
+          }
+        }
+
+        &__item {
+          font-weight: 700;
+          font-size: 25px;
+
+          @include desktop {
+            font-size: 14px;
+          }
+        }
+
+        &__link {
+          transition: 0.3s ease;
+          &:hover {
+            color: var(--color-accent);
+          }
+        }
+
+        .monday {
+          display: none;
+          position: absolute;
+          left: 411px;
+          padding-top: 31px;
+
+          @include desktop {
+            left: 235px;
+          }
+
+          @include mobile {
+            left: 0;
+            flex-direction: column;
+            align-items: center;
+            row-gap: 30px;
+          }
+
+          &__list {
+            display: flex;
+            flex-direction: column;
+            row-gap: 50px;
+            padding: 30px 50px 40px;
+            background-color: var(--color-light);
+            border-radius: 30px;
+            box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+
+            @include desktop {
+              padding: 17px 30px 23px;
+              row-gap: 29px;
+            }
+
+            @include mobile {
+              width: 278px;
+              height: auto;
+              padding: 20px 28px 25px 20px;
+              row-gap: 25px;
+            }
+          }
+
+          &__item {
+            display: grid;
+            grid-template-columns: 120px 420px 55px;
+            column-gap: 45px;
+            font-family: var(--font-family-base);
+            font-weight: 300;
+            font-size: 18px;
+            text-align: start;
+
+            @include desktop {
+              grid-template-columns: 66px 265px 31px;
+              column-gap: 15px;
+              font-size: 10px;
+            }
+
+            @include mobile {
+              display: flex;
+              flex-direction: column;
+              column-gap: 0;
+              row-gap: 10px;
+              font-size: 12px;
+
+              & div:nth-child(2) {
+                display: flex;
+                flex-direction: column;
+              }
+
+              & div:last-child {
+                display: none;
+              }
+            }
+
+            & div:nth-child(1) span {
+              font-size: 20px;
+              font-weight: 400px;
+
+              @include desktop {
+                font-size: 10px;
+              }
+
+              @include mobile {
+                font-size: 14px;
+              }
+            }
+          }
+
+          &__link {
+            @include mobile {
+              display: flex;
+              column-gap: 20px;
+
+              & div:last-child {
+                display: flex;
+                flex-direction: column;
+              }
+            }
+          }
+
+          &__button {
+            display: none;
+
+            @include mobile {
+              @include container-center;
+
+              font-family: var(--font-family-alt);
+              font-size: 14px;
+              font-weight: 700;
+              color: var(--color-light);
+              width: 163px;
+              height: 35px;
+              border: 3px solid var(--color-accent);
+              border-radius: var(--border-radius);
+              background-color: var(--color-accent);
+              box-shadow: 0.3em 0.3em 1em rgba(0, 0, 0, 0.1);
+              transition: 0.3s ease;
+
+              &:hover {
+                color: var(--color-accent);
+                background-color: var(--color-light);
+              }
+            }
+          }
+        }
+
+        .tuesday {
+          display: none;
+          position: absolute;
+          padding-top: 50px;
+        }
+
+        .wednesday {
+          display: none;
+          position: absolute;
+          padding-top: 50px;
+        }
+
+        .thursday {
+          display: none;
+          position: absolute;
+          padding-top: 50px;
+        }
+
+        .friday {
+          display: none;
+          position: absolute;
+          padding-top: 50px;
+        }
+
+        .saturday {
+          display: none;
+          position: absolute;
+          padding-top: 50px;
+        }
+
+        .sunday {
+          display: none;
+          position: absolute;
+          padding-top: 50px;
+        }
+      }
+    }
+
+    .balance {
+      display: none;
+      padding-top: 50px;
+
+      @include mobile {
+        position: absolute;
+        padding-top: 91px;
+        left: 0;
+      }
+    }
+
+    .balance-plus {
+      display: none;
+      padding-top: 50px;
+
+      @include mobile {
+        position: absolute;
+        padding-top: 91px;
+        left: 0;
+      }
+    }
+
+    .strong {
+      display: none;
+      padding-top: 50px;
+
+      @include mobile {
+        position: absolute;
+        padding-top: 91px;
+        left: 0;
+      }
+    }
+
+    .maxi-fit {
+      display: none;
+      padding-top: 50px;
+
+      @include mobile {
+        position: absolute;
+        padding-top: 31px;
+        left: 0;
+      }
+    }
+  }
+}
